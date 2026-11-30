@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "夢（弱い線を歩いた道筋の一枚）",
+  "type": "object",
+  "required": [
+    "heading",
+    "content"
+  ],
+  "properties": {
+    "heading": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 48
+    },
+    "content": {
+      "type": "string",
+      "minLength": 200,
+      "maxLength": 1000
+    }
+  },
+  "additionalProperties": true
+}

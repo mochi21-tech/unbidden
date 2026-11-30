@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "二枚の札の間に「だから」の線があるか",
+  "type": "object",
+  "required": ["pairs"],
+  "properties": {
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_id", "to_id", "relation", "confidence"],
+        "properties": {
+          "from_id": {"type": "integer"},
+          "to_id": {"type": "integer"},
+          "relation": {"type": "string", "enum": ["cause", "conflict", "none"]},
+          "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+          "note": {"type": "string", "maxLength": 200}
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

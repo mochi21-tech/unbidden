@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "夜の係が一日の生ログから返す出来事の札",
+  "type": "object",
+  "required": [
+    "events"
+  ],
+  "properties": {
+    "events": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "heading",
+          "content",
+          "tags",
+          "arousal",
+          "source_chunk_ids"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 60
+          },
+          "content": {
+            "type": "string",
+            "minLength": 80,
+            "maxLength": 1200
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30
+            }
+          },
+          "arousal": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "source_chunk_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

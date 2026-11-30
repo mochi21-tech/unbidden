@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "見出しの書き直し",
+  "type": "object",
+  "required": ["headings"],
+  "properties": {
+    "headings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "heading"],
+        "properties": {"id": {"type": "integer"}, "heading": {"type": "string", "minLength": 4, "maxLength": 48}},
+        "additionalProperties": true
+      }
+    }
+  }
+}
